@@ -1,0 +1,49 @@
+{
+  "realm": "bootcamp",
+  "displayName": "Bootcamp Social",
+  "enabled": true,
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "verifyEmail": true,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "passwordPolicy": "length(10) and maxLength(64) and notUsername(undefined) and notEmail(undefined)",
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "waitIncrementSeconds": 60,
+  "maxFailureWaitSeconds": 900,
+  "maxDeltaTimeSeconds": 43200,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 604800,
+  "ssoSessionMaxLifespan": 2592000,
+  "smtpServer": {
+    "host": "mailpit",
+    "port": "1025",
+    "from": "no-reply@bootcamp.test",
+    "fromDisplayName": "Bootcamp Social"
+  },
+  "users": [
+    {
+      "id": "2dc21914-4dbe-4bcc-ab0d-bea943ec961a",
+      "username": "alice@example.com",
+      "email": "alice@example.com",
+      "emailVerified": true,
+      "firstName": "Alice",
+      "lastName": "Klim",
+      "enabled": true,
+      "realmRoles": ["default-roles-bootcamp"]
+    },
+    {
+      "id": "98ccaa32-e736-43be-9745-ecd11276d976",
+      "username": "bob@example.com",
+      "email": "bob@example.com",
+      "emailVerified": true,
+      "firstName": "Bob",
+      "lastName": "Smith",
+      "enabled": true,
+      "realmRoles": ["default-roles-bootcamp"]
+    }
+  ]
+}
