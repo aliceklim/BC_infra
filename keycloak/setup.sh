@@ -1,14 +1,13 @@
 #!/bin/sh
-# Creates .env with random passwords. Safe to run again: it never replaces an existing file.
+# Adds random passwords to .env. Safe to run again: it keeps the ones that are already there.
 set -eu
 cd "$(dirname "$0")"
-if [ -f .env ]; then
-  echo ".env already exists, nothing to do."
-  exit 0
-fi
 umask 077
-{
-  echo "KEYCLOAK_DB_PASSWORD=$(openssl rand -hex 24)"
-  echo "KEYCLOAK_ADMIN_PASSWORD=$(openssl rand -hex 16)"
-} > .env
-echo "Created .env with random passwords. It is ignored by Git."
+touch .env
+for name in KEYCLOAK_DB_PASSWORD KEYCLOAK_ADMIN_PASSWORD GATEWAY_CLIENT_SECRET; do
+  if ! grep -q "^$name=" .env; then
+    echo "$name=$(openssl rand -hex 24)" >> .env
+    echo "Added $name"
+  fi
+done
+echo ".env is ready. It is ignored by Git."

@@ -24,6 +24,36 @@
     "from": "no-reply@bootcamp.test",
     "fromDisplayName": "Bootcamp Social"
   },
+  "clients": [
+    {
+      "clientId": "gateway",
+      "name": "Bootcamp Social",
+      "secret": "${GATEWAY_CLIENT_SECRET}",
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5173/login/oauth2/code/keycloak",
+        "http://localhost:8080/login/oauth2/code/keycloak"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/##http://localhost:8080/"
+      },
+      "protocolMappers": [
+        {
+          "name": "bootcamp-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "bootcamp-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
   "users": [
     {
       "id": "2dc21914-4dbe-4bcc-ab0d-bea943ec961a",

@@ -31,6 +31,8 @@ services:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Run ./setup.sh first}
       KC_HOSTNAME: http://localhost:8180
+      # Used in realm/bootcamp-realm.json
+      GATEWAY_CLIENT_SECRET: ${GATEWAY_CLIENT_SECRET:?Run ./setup.sh first}
     volumes:
       - ./realm:/opt/keycloak/data/import:ro
     # Only reachable from this computer
