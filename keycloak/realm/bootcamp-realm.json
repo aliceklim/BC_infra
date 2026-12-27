@@ -24,6 +24,14 @@
     "from": "no-reply@bootcamp.test",
     "fromDisplayName": "Bootcamp Social"
   },
+  "roles": {
+    "realm": [
+      {
+        "name": "service",
+        "description": "Another service of ours, not a person"
+      }
+    ]
+  },
   "clients": [
     {
       "clientId": "gateway",
@@ -52,9 +60,35 @@
           }
         }
       ]
+    },
+    {
+      "clientId": "post-service",
+      "secret": "${POST_SERVICE_CLIENT_SECRET}",
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "bootcamp-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "bootcamp-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
     }
   ],
   "users": [
+    {
+      "username": "service-account-post-service",
+      "enabled": true,
+      "serviceAccountClientId": "post-service",
+      "realmRoles": ["service"]
+    },
     {
       "id": "2dc21914-4dbe-4bcc-ab0d-bea943ec961a",
       "username": "alice@example.com",

@@ -33,6 +33,7 @@ services:
       KC_HOSTNAME: http://localhost:8180
       # Used in realm/bootcamp-realm.json
       GATEWAY_CLIENT_SECRET: ${GATEWAY_CLIENT_SECRET:?Run ./setup.sh first}
+      POST_SERVICE_CLIENT_SECRET: ${POST_SERVICE_CLIENT_SECRET:?Run ./setup.sh first}
     volumes:
       - ./realm:/opt/keycloak/data/import:ro
     # Only reachable from this computer

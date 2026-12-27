@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")"
 umask 077
 touch .env
-for name in KEYCLOAK_DB_PASSWORD KEYCLOAK_ADMIN_PASSWORD GATEWAY_CLIENT_SECRET; do
+for name in KEYCLOAK_DB_PASSWORD KEYCLOAK_ADMIN_PASSWORD GATEWAY_CLIENT_SECRET POST_SERVICE_CLIENT_SECRET; do
   if ! grep -q "^$name=" .env; then
     echo "$name=$(openssl rand -hex 24)" >> .env
     echo "Added $name"

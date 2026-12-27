@@ -29,6 +29,9 @@ They have the same IDs as in the `users` table of `user_service`, and no passwor
 `realm/bootcamp-realm.json` is only read when the `bootcamp` realm does not exist yet. Later changes to the file
 do not reach a running Keycloak.
 
-The `gateway` client in that file is the login for the gateway service. Its secret, `GATEWAY_CLIENT_SECRET`, is in `.env`.
+Two of our services have their own login in that file. Their secrets are in `.env`:
+
+- `gateway`: logs users in (`GATEWAY_CLIENT_SECRET`)
+- `post-service`: reads users in background work, when nobody is logged in (`POST_SERVICE_CLIENT_SECRET`)
 
 This setup has no HTTPS and runs in development mode. Do not put it on the internet.
